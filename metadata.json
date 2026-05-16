@@ -1,0 +1,8 @@
+{
+  "name": "Cyber-Stakes Arcade",
+  "description": "A high-stakes, cyberpunk-themed Rock Paper Scissors game featuring robotic combat, multipliers, and neon glassmorphism aesthetics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

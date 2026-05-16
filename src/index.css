@@ -1,0 +1,74 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Geist:wght@100;400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-neon-purple: #7b2ff7;
+  --color-neon-blue: #00f0ff;
+  --color-neon-green: #39ff14;
+  --color-neon-red: #ff3131;
+  
+  --color-surface-dark: #0a0e2a;
+  --color-glass: rgba(255, 255, 255, 0.1);
+  --color-glass-border: rgba(255, 255, 255, 0.1);
+}
+
+@layer base {
+  body {
+    @apply bg-surface-dark text-white font-sans overflow-hidden antialiased;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10;
+  }
+  
+  .neon-glow-purple {
+    box-shadow: 0 0 15px rgba(123, 47, 247, 0.5);
+  }
+  
+  .neon-glow-blue {
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.5);
+  }
+  
+  .neon-glow-green {
+    box-shadow: 0 0 15px rgba(57, 255, 20, 0.5);
+  }
+
+  .neon-border-purple {
+     border: 1px solid #7b2ff7;
+     box-shadow: 0 0 10px rgba(123, 47, 247, 0.3);
+  }
+
+  .neon-border-blue {
+     border: 1px solid #00f0ff;
+     box-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
+  }
+
+  .neon-border-green {
+     border: 1px solid #39ff14;
+     box-shadow: 0 0 10px rgba(57, 255, 20, 0.3);
+  }
+}
+
+/* Custom Scanline Animation */
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+.scanline {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(to right, transparent, rgba(0, 240, 255, 0.1), transparent);
+  animation: scanline 4s linear infinite;
+  pointer-events: none;
+  z-index: 100;
+}
